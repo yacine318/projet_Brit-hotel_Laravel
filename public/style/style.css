@@ -1,0 +1,3437 @@
+/* PAGE D'ACCUEIL */
+/* style.css */
+
+/* --- Reset et Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: #333;
+    line-height: 1.6;
+    background-color: #f9f9f9;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Typographie --- */
+h1, h2, h3, h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: #1a3c34; /* Vert foncé breton */
+}
+
+/* --- Boutons --- */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: #007a5e; /* Vert signature Brit */
+    color: #fff;
+    border: 2px solid #007a5e;
+}
+
+.btn-primary:hover {
+    background-color: #005f48;
+    border-color: #005f48;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #fff;
+    border: 2px solid #fff;
+}
+
+.btn-secondary:hover {
+    background-color: #fff;
+    color: #1a3c34;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #1a3c34;
+    border: 2px solid #1a3c34;
+    padding: 10px 24px;
+}
+
+.btn-outline:hover {
+    background-color: #1a3c34;
+    color: #fff;
+}
+
+.btn-large {
+    padding: 16px 48px;
+    font-size: 1.1rem;
+}
+
+/* --- Header --- */
+.header {
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.logo-brit {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.8rem;
+    color: #1a3c34;
+    letter-spacing: -1px;
+}
+
+.logo-hotel {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: 1.8rem;
+    color: #007a5e;
+    letter-spacing: 2px;
+}
+
+.logo-slogan {
+    width: 100%;
+    font-size: 0.65rem;
+    color: #666;
+    font-style: italic;
+    margin-top: -5px;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-list a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.nav-list a:hover {
+    color: #007a5e;
+}
+
+/* --- Hero --- */
+.hero {
+    background: linear-gradient(135deg, #1a3c34 0%, #007a5e 100%);
+    color: #fff;
+    padding: 100px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Motif décoratif subtil rappelant la mer / Bretagne */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.05) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    color: #fff;
+    font-size: 3rem;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+    opacity: 0.95;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* --- Section Gammes --- */
+.gamme-section {
+    padding: 80px 0;
+    background-color: #fff;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: #007a5e;
+    margin: 15px auto 0 auto;
+}
+
+.gamme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.gamme-card {
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-top: 4px solid #007a5e;
+}
+
+.gamme-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.gamme-icon {
+    font-size: 2rem;
+    color: #f0c040; /* Or / étoiles */
+    margin-bottom: 15px;
+}
+
+.essentiel-icon { color: #a0a0a0; }
+.confort-icon { color: #f0c040; }
+.privilege-icon { color: #d4a017; }
+
+.gamme-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+}
+
+.gamme-card p {
+    color: #555;
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+
+.gamme-link {
+    text-decoration: none;
+    color: #007a5e;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.gamme-link:hover {
+    color: #1a3c34;
+}
+
+/* --- Section Pourquoi --- */
+.why-section {
+    padding: 80px 0;
+    background-color: #f0f7f5;
+}
+
+.why-container {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.why-text {
+    flex: 2;
+}
+
+.why-text h2 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+}
+
+.why-list {
+    list-style: none;
+}
+
+.why-list li {
+    margin-bottom: 18px;
+    padding-left: 30px;
+    position: relative;
+    font-size: 1.05rem;
+}
+
+.why-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #007a5e;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.why-visual {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.visual-badge {
+    background: linear-gradient(135deg, #007a5e, #1a3c34);
+    color: #fff;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,122,94,0.3);
+}
+
+.badge-number {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.badge-label {
+    font-size: 0.9rem;
+    text-align: center;
+    margin-top: 5px;
+    opacity: 0.9;
+}
+
+/* --- Section CTA --- */
+.cta-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #1a3c34, #0d2b24);
+    color: #fff;
+    text-align: center;
+}
+
+.cta-container h2 {
+    color: #fff;
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.cta-container p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+/* --- Footer --- */
+.footer {
+    background-color: #1a1a1a;
+    color: #ccc;
+    padding: 60px 0 0 0;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #333;
+}
+
+.footer-brand .logo-brit,
+.footer-brand .logo-hotel {
+    font-size: 1.4rem;
+}
+
+.footer-brand p {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #999;
+}
+
+.footer-links h4,
+.footer-contact h4 {
+    color: #fff;
+    margin-bottom: 15px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a,
+.footer-contact a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover,
+.footer-contact a:hover {
+    color: #007a5e;
+}
+
+.footer-contact p {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.8rem;
+    color: #777;
+}
+
+/* --- Responsive --- */
+@media (max-width: 992px) {
+    .hero h1 { font-size: 2.4rem; }
+    .why-container { flex-direction: column; gap: 40px; }
+    .why-text { text-align: center; }
+    .why-list li { text-align: left; }
+}
+
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .nav-list {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .hero {
+        padding: 70px 0;
+    }
+    .hero h1 { font-size: 2rem; }
+    .hero-buttons { flex-direction: column; align-items: center; }
+    .btn { width: 100%; max-width: 300px; text-align: center; }
+    .section-title { font-size: 1.8rem; }
+    .cta-container h2 { font-size: 1.6rem; }
+}
+
+
+
+
+/* ============================================
+   STYLE.CSS - Brit Hotel
+   Page : RecherchehotelV.php
+   ============================================ */
+
+/* --- Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: #333;
+    line-height: 1.6;
+    background: linear-gradient(135deg, #f0f7f5 0%, #e6f0ec 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Motif décoratif de fond */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(0, 122, 94, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(26, 60, 52, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(0, 122, 94, 0.03) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: #1a3c34;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.header {
+    background-color: #fff;
+    box-shadow: 0 4px 20px rgba(26, 60, 52, 0.08);
+    border-bottom: 3px solid #007a5e;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    animation: slideDown 0.6s ease-out;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to   { transform: translateY(0);     opacity: 1; }
+}
+
+.header-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 18px 0;
+}
+
+/* --- Logo --- */
+.logo {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.logo-brit {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.7rem;
+    color: #1a3c34;
+    letter-spacing: -1px;
+}
+
+.logo-hotel {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: 1.7rem;
+    color: #007a5e;
+    letter-spacing: 2px;
+}
+
+/* --- Navbar --- */
+.navbar {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-list a {
+    text-decoration: none;
+    color: #333;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+    position: relative;
+    padding: 6px 0;
+}
+
+.nav-list a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #007a5e, #1a3c34);
+    transition: width 0.3s ease;
+}
+
+.nav-list a:hover {
+    color: #007a5e;
+}
+
+.nav-list a:hover::after {
+    width: 100%;
+}
+
+/* --- Bouton Réserver --- */
+.header-actions {
+    flex-shrink: 0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 11px 26px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-outline {
+    color: #1a3c34;
+    background-color: transparent;
+    border: 2px solid #1a3c34;
+}
+
+.btn-outline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #007a5e, #1a3c34);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: -1;
+}
+
+.btn-outline:hover::before {
+    transform: scaleX(1);
+}
+
+.btn-outline:hover {
+    color: #ffffff;
+    border-color: #007a5e;
+    box-shadow: 0 8px 20px rgba(0, 122, 94, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-outline:active {
+    transform: translateY(0);
+}
+
+.btn-outline:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(0, 122, 94, 0.25);
+}
+
+/* ============================================
+   PAGE WRAPPER
+   ============================================ */
+.page-wrapper {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================================
+   TITRE
+   ============================================ */
+.titre {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.6rem;
+    color: #1a3c34;
+    text-align: center;
+    margin-bottom: 15px;
+    position: relative;
+    padding-bottom: 22px;
+    animation: fadeInUp 0.7s ease-out 0.1s both;
+    letter-spacing: -0.5px;
+}
+
+.titre::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 5px;
+    background: linear-gradient(90deg, #1a3c34, #007a5e, #1a3c34);
+    border-radius: 3px;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ============================================
+   SOUS-TITRE
+   ============================================ */
+.sous-titre {
+    font-size: 1.05rem;
+    color: #5a6b66;
+    text-align: center;
+    max-width: 600px;
+    margin-bottom: 40px;
+    animation: fadeInUp 0.7s ease-out 0.2s both;
+}
+
+/* ============================================
+   FORMULAIRE
+   ============================================ */
+.form-hotel {
+    width: 100%;
+    max-width: 540px;
+    background-color: #fff;
+    border-radius: 16px;
+    padding: 50px 45px;
+    box-shadow:
+        0 20px 50px rgba(26, 60, 52, 0.15),
+        0 5px 15px rgba(0, 122, 94, 0.08);
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.7s ease-out 0.3s both;
+    border: 1px solid #e6f0ec;
+    margin-bottom: 40px;
+}
+
+.form-hotel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #1a3c34, #007a5e, #1a3c34);
+}
+
+.form-hotel::after {
+    content: "";
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 122, 94, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.form-hotel input[type="hidden"] {
+    display: none;
+}
+
+.form-group {
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ============================================
+   LABEL
+   ============================================ */
+.form-label {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #1a3c34;
+    margin-bottom: 12px;
+    letter-spacing: 0.3px;
+    position: relative;
+    padding-left: 16px;
+}
+
+.form-label::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background: linear-gradient(135deg, #007a5e, #1a3c34);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(0, 122, 94, 0.15);
+}
+
+/* ============================================
+   COMBOBOX (select)
+   ============================================ */
+.form-select {
+    display: block;
+    width: 100%;
+    padding: 18px 55px 18px 22px;
+
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a3c34;
+    letter-spacing: 0.2px;
+
+    background-color: #f9fbfa;
+    border: 2px solid #d5e5df;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23007a5e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 20px center;
+    background-size: 22px;
+
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.03),
+        0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.form-select:hover {
+    border-color: #007a5e;
+    background-color: #ffffff;
+    box-shadow:
+        0 6px 20px rgba(0, 122, 94, 0.15),
+        inset 0 2px 4px rgba(0, 0, 0, 0.02);
+    transform: translateY(-2px);
+}
+
+.form-select:focus {
+    outline: none;
+    border-color: #007a5e;
+    background-color: #ffffff;
+    box-shadow:
+        0 0 0 5px rgba(0, 122, 94, 0.18),
+        0 8px 24px rgba(0, 122, 94, 0.18);
+    transform: translateY(-2px);
+}
+
+.form-select option {
+    padding: 14px 16px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #333;
+    background-color: #ffffff;
+}
+
+.form-select option:checked {
+    background: linear-gradient(135deg, #007a5e, #1a3c34);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* ============================================
+   BOUTON VALIDER
+   ============================================ */
+.form-submit {
+    display: block;
+    width: 100%;
+    padding: 20px 32px;
+    margin-top: 10px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #ffffff;
+
+    background: linear-gradient(135deg, #007a5e 0%, #005f48 50%, #1a3c34 100%);
+    background-size: 200% 200%;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 24px rgba(0, 122, 94, 0.35),
+        0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeInUp 0.7s ease-out 0.4s both;
+}
+
+.form-submit::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.7s ease;
+}
+
+.form-submit:hover::before {
+    left: 100%;
+}
+
+.form-submit:hover {
+    background-position: 100% 0;
+    transform: translateY(-4px);
+    box-shadow:
+        0 16px 36px rgba(0, 122, 94, 0.45),
+        0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.form-submit:active {
+    transform: translateY(-1px);
+    box-shadow:
+        0 8px 18px rgba(0, 122, 94, 0.4),
+        0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.form-submit:focus {
+    outline: none;
+    box-shadow:
+        0 0 0 5px rgba(0, 122, 94, 0.25),
+        0 12px 30px rgba(0, 122, 94, 0.4);
+}
+
+/* ============================================
+   ÉQUIPEMENTS (logos en ligne)
+   ============================================ */
+.equipement-img {
+    display: inline-block;
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    padding: 8px;
+    margin: 6px 10px 6px 0;
+    background-color: #f0f7f5;
+    border: 2px solid #d5e5df;
+    border-radius: 12px;
+    vertical-align: middle;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: help;
+}
+
+.equipement-img:hover {
+    background-color: #ffffff;
+    border-color: #007a5e;
+    box-shadow: 0 6px 16px rgba(0, 122, 94, 0.25);
+    transform: translateY(-3px) scale(1.08);
+    position: relative;
+    z-index: 2;
+}
+
+/* ============================================
+   PHOTOS HÔTEL (agrandies + cliquables)
+   ============================================ */
+.photo-hotel {
+    display: inline-block;
+    width: 260px;
+    height: 180px;
+    object-fit: cover;
+    margin: 8px 12px 8px 0;
+    border-radius: 12px;
+    border: 3px solid #ffffff;
+    box-shadow: 0 6px 18px rgba(26, 60, 52, 0.18);
+    vertical-align: middle;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: zoom-in;
+}
+
+.photo-hotel:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 14px 32px rgba(0, 122, 94, 0.35);
+    border-color: #007a5e;
+}
+
+/* ============================================
+   LIGHTBOX JS (créée dynamiquement par le script)
+   ============================================ */
+.lightbox-js {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 25, 20, 0.92);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    cursor: zoom-out;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.lightbox-js img {
+    max-width: 90vw;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    border: 4px solid #ffffff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    object-fit: contain;
+    animation: zoomIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: default;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+}
+
+.lightbox-js-close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    font-size: 3rem;
+    font-weight: 300;
+    line-height: 1;
+    color: #ffffff;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10000;
+}
+
+.lightbox-js-close:hover {
+    background-color: #007a5e;
+    border-color: #007a5e;
+    transform: rotate(90deg) scale(1.1);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+    width: 100%;
+    background: linear-gradient(135deg, #1a3c34 0%, #0d2b24 100%);
+    color: #ccc;
+    padding: 50px 40px 0 40px;
+    margin-top: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #007a5e, #1a3c34, #007a5e);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-brand .footer-logo-brit {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: #ffffff;
+    letter-spacing: -1px;
+}
+
+.footer-brand .footer-logo-hotel {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    color: #007a5e;
+    letter-spacing: 2px;
+}
+
+.footer-brand p {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: #999;
+    font-style: italic;
+}
+
+.footer-col h4 {
+    color: #ffffff;
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-col h4::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background-color: #007a5e;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col li {
+    margin-bottom: 10px;
+}
+
+.footer-col a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    position: relative;
+    padding-left: 0;
+}
+
+.footer-col a:hover {
+    color: #007a5e;
+    padding-left: 8px;
+}
+
+.footer-col a::before {
+    content: "→";
+    position: absolute;
+    left: -15px;
+    opacity: 0;
+    transition: all 0.3s ease;
+    color: #007a5e;
+}
+
+.footer-col a:hover::before {
+    opacity: 1;
+    left: -8px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 25px 0;
+    font-size: 0.85rem;
+    color: #777;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 992px) {
+    .nav-list { gap: 18px; }
+    .nav-list a { font-size: 0.85rem; }
+}
+
+@media (max-width: 900px) {
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 0;
+    }
+
+    .navbar { width: 100%; }
+
+    .nav-list {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .titre { font-size: 2rem; }
+    .form-hotel { padding: 40px 30px; }
+
+    .equipement-img {
+        width: 46px;
+        height: 46px;
+        padding: 6px;
+    }
+
+    .photo-hotel {
+        width: 200px;
+        height: 140px;
+    }
+
+    .lightbox-js { padding: 20px; }
+
+    .lightbox-js-close {
+        top: 15px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+        font-size: 2.4rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .titre { font-size: 1.7rem; padding-bottom: 18px; }
+    .titre::after { width: 70px; height: 4px; }
+    .sous-titre { font-size: 0.95rem; margin-bottom: 30px; }
+
+    .form-hotel {
+        padding: 32px 24px;
+        border-radius: 12px;
+    }
+
+    .form-select {
+        padding: 15px 48px 15px 18px;
+        font-size: 0.95rem;
+        background-position: right 16px center;
+    }
+
+    .form-submit {
+        padding: 17px 22px;
+        font-size: 0.92rem;
+        letter-spacing: 1px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .footer-col h4::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .footer { padding: 40px 20px 0 20px; }
+}
+
+@media (max-width: 480px) {
+    .equipement-img {
+        width: 40px;
+        height: 40px;
+        padding: 5px;
+        border-radius: 10px;
+    }
+
+    .photo-hotel {
+        width: 100%;
+        max-width: 320px;
+        height: 200px;
+        margin: 8px 0;
+        display: block;
+    }
+
+    .lightbox-js img {
+        max-width: 95vw;
+        max-height: 80vh;
+        border-width: 2px;
+    }
+}
+
+
+/* ============================================
+   PAGE CONNEXION - BRIT HOTEL
+   ============================================ */
+
+.connexion-wrapper {
+    width: 90%;
+    max-width: 520px;
+
+    margin: 80px auto;
+    padding: 45px;
+
+    background-color: #ffffff;
+
+    border-radius: 16px;
+
+    border: 1px solid #e6f0ec;
+
+    box-shadow:
+        0 20px 50px rgba(26, 60, 52, 0.12),
+        0 5px 15px rgba(0, 122, 94, 0.06);
+
+    position: relative;
+
+    animation: connexionFade 0.7s ease-out;
+}
+
+/* Barre verte supérieure */
+
+.connexion-wrapper::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 6px;
+
+    border-radius: 16px 16px 0 0;
+
+    background: linear-gradient(
+        90deg,
+        #1a3c34,
+        #007a5e,
+        #1a3c34
+    );
+}
+
+/* Animation */
+
+@keyframes connexionFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Titre */
+
+.connexion-titre {
+    text-align: center;
+
+    font-size: 2rem;
+
+    margin-bottom: 12px;
+}
+
+/* Description */
+
+.connexion-description {
+    text-align: center;
+
+    color: #71817b;
+
+    font-size: 0.95rem;
+
+    margin-bottom: 35px;
+}
+
+/* Formulaire */
+
+.connexion-form {
+    width: 100%;
+}
+
+.connexion-group {
+    margin-bottom: 25px;
+}
+
+.connexion-group label {
+    display: block;
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-weight: 600;
+
+    font-size: 0.9rem;
+
+    color: #1a3c34;
+
+    margin-bottom: 10px;
+}
+
+/* Champs */
+
+.connexion-group input {
+    width: 100%;
+
+    padding: 16px 18px;
+
+    font-family: 'Open Sans', sans-serif;
+
+    font-size: 0.95rem;
+
+    color: #1a3c34;
+
+    background-color: #f9fbfa;
+
+    border: 2px solid #d5e5df;
+
+    border-radius: 10px;
+
+    outline: none;
+
+    transition: all 0.3s ease;
+}
+
+.connexion-group input:focus {
+    border-color: #007a5e;
+
+    background-color: #ffffff;
+
+    box-shadow:
+        0 0 0 4px rgba(0, 122, 94, 0.15);
+}
+
+.connexion-group input::placeholder {
+    color: #a0aaa5;
+}
+
+/* Mot de passe oublié */
+
+.connexion-forgot {
+    text-align: right;
+
+    margin-top: -10px;
+
+    margin-bottom: 25px;
+}
+
+.connexion-forgot a {
+    color: #007a5e;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.connexion-forgot a:hover {
+    color: #1a3c34;
+
+    text-decoration: underline;
+}
+
+/* Bouton connexion */
+
+.connexion-submit {
+    width: 100%;
+
+    padding: 18px;
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+    color: #ffffff;
+
+    background: linear-gradient(
+        135deg,
+        #007a5e,
+        #005f48,
+        #1a3c34
+    );
+
+    border: none;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 20px rgba(0, 122, 94, 0.25);
+
+    transition: all 0.3s ease;
+}
+
+.connexion-submit:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 28px rgba(0, 122, 94, 0.35);
+}
+
+.connexion-submit:active {
+    transform: translateY(0);
+}
+
+/* Retour accueil */
+
+.connexion-retour {
+    text-align: center;
+
+    margin-top: 30px;
+}
+
+.connexion-retour a {
+    color: #1a3c34;
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.connexion-retour a:hover {
+    color: #007a5e;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .connexion-wrapper {
+        padding: 35px 25px;
+
+        margin: 50px auto;
+    }
+
+    .connexion-titre {
+        font-size: 1.7rem;
+    }
+
+    .connexion-group input {
+        padding: 14px;
+    }
+
+    .connexion-submit {
+        padding: 15px;
+        font-size: 0.9rem;
+    }
+}
+
+
+/* ============================================
+   PAGE CONNEXION - BRIT HOTEL
+   ============================================ */
+
+.connexion-wrapper {
+    width: 90%;
+    max-width: 520px;
+
+    margin: 80px auto;
+    padding: 45px;
+
+    background-color: #ffffff;
+
+    border-radius: 16px;
+
+    border: 1px solid #e6f0ec;
+
+    box-shadow:
+        0 20px 50px rgba(26, 60, 52, 0.12),
+        0 5px 15px rgba(0, 122, 94, 0.06);
+
+    position: relative;
+
+    animation: connexionFade 0.7s ease-out;
+}
+
+/* Barre verte supérieure */
+
+.connexion-wrapper::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 6px;
+
+    border-radius: 16px 16px 0 0;
+
+    background: linear-gradient(
+        90deg,
+        #1a3c34,
+        #007a5e,
+        #1a3c34
+    );
+}
+
+/* Animation */
+
+@keyframes connexionFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Titre */
+
+.connexion-titre {
+    text-align: center;
+
+    font-size: 2rem;
+
+    margin-bottom: 12px;
+}
+
+/* Description */
+
+.connexion-description {
+    text-align: center;
+
+    color: #71817b;
+
+    font-size: 0.95rem;
+
+    margin-bottom: 35px;
+}
+
+/* Formulaire */
+
+.connexion-form {
+    width: 100%;
+}
+
+.connexion-group {
+    margin-bottom: 25px;
+}
+
+.connexion-group label {
+    display: block;
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-weight: 600;
+
+    font-size: 0.9rem;
+
+    color: #1a3c34;
+
+    margin-bottom: 10px;
+}
+
+/* Champs */
+
+.connexion-group input {
+    width: 100%;
+
+    padding: 16px 18px;
+
+    font-family: 'Open Sans', sans-serif;
+
+    font-size: 0.95rem;
+
+    color: #1a3c34;
+
+    background-color: #f9fbfa;
+
+    border: 2px solid #d5e5df;
+
+    border-radius: 10px;
+
+    outline: none;
+
+    transition: all 0.3s ease;
+}
+
+.connexion-group input:focus {
+    border-color: #007a5e;
+
+    background-color: #ffffff;
+
+    box-shadow:
+        0 0 0 4px rgba(0, 122, 94, 0.15);
+}
+
+.connexion-group input::placeholder {
+    color: #a0aaa5;
+}
+
+/* Mot de passe oublié */
+
+.connexion-forgot {
+    text-align: right;
+
+    margin-top: -10px;
+
+    margin-bottom: 25px;
+}
+
+.connexion-forgot a {
+    color: #007a5e;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.connexion-forgot a:hover {
+    color: #1a3c34;
+
+    text-decoration: underline;
+}
+
+/* Bouton connexion */
+
+.connexion-submit {
+    width: 100%;
+
+    padding: 18px;
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+    color: #ffffff;
+
+    background: linear-gradient(
+        135deg,
+        #007a5e,
+        #005f48,
+        #1a3c34
+    );
+
+    border: none;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 20px rgba(0, 122, 94, 0.25);
+
+    transition: all 0.3s ease;
+}
+
+.connexion-submit:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 28px rgba(0, 122, 94, 0.35);
+}
+
+.connexion-submit:active {
+    transform: translateY(0);
+}
+
+/* Retour accueil */
+
+.connexion-retour {
+    text-align: center;
+
+    margin-top: 30px;
+}
+
+.connexion-retour a {
+    color: #1a3c34;
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.connexion-retour a:hover {
+    color: #007a5e;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .connexion-wrapper {
+        padding: 35px 25px;
+
+        margin: 50px auto;
+    }
+
+    .connexion-titre {
+        font-size: 1.7rem;
+    }
+
+    .connexion-group input {
+        padding: 14px;
+    }
+
+    .connexion-submit {
+        padding: 15px;
+        font-size: 0.9rem;
+    }
+}
+
+
+/* ============================================
+   PAGE CRÉATION DE COMPTE
+   (à la suite du CSS existant)
+   ============================================ */
+
+/* --- Conteneur global --- */
+#pagewidth {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(135deg, #f0f7f5 0%, #e6f0ec 100%);
+    padding-bottom: 60px;
+    position: relative;
+}
+
+/* Motif décoratif de fond */
+#pagewidth::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle at 15% 25%, rgba(0, 122, 94, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(26, 60, 52, 0.06) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* --- Colonne principale --- */
+#maincol {
+    width: 90%;
+    max-width: 560px;
+    margin: 60px auto;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 0.7s ease-out;
+}
+
+/* Titre "Créer un compte" */
+#maincol h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #1a3c34;
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+#maincol h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 5px;
+    background: linear-gradient(90deg, #1a3c34, #007a5e, #1a3c34);
+    border-radius: 3px;
+}
+
+/* --- Conteneur du formulaire --- */
+.registration-form-container {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 45px 40px;
+    box-shadow:
+        0 20px 50px rgba(26, 60, 52, 0.15),
+        0 5px 15px rgba(0, 122, 94, 0.08);
+    border: 1px solid #e6f0ec;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Liseré supérieur vert */
+.registration-form-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #1a3c34, #007a5e, #1a3c34);
+}
+
+/* Cercle décoratif */
+.registration-form-container::after {
+    content: "";
+    position: absolute;
+    bottom: -80px;
+    right: -80px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 122, 94, 0.07) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* --- Formulaire --- */
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Neutralisation des <br><br> */
+.form-grid br {
+    display: none;
+}
+
+/* Labels */
+.form-grid label {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #1a3c34;
+    margin-bottom: 8px;
+    margin-top: 18px;
+    letter-spacing: 0.3px;
+    position: relative;
+    padding-left: 16px;
+}
+
+.form-grid label::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background: linear-gradient(135deg, #007a5e, #1a3c34);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(0, 122, 94, 0.15);
+}
+
+/* Champs de saisie */
+.form-grid input[type="text"],
+.form-grid input[type="email"],
+.form-grid input[type="password"] {
+    display: block;
+    width: 100%;
+    padding: 14px 18px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1rem;
+    color: #1a3c34;
+    background-color: #f9fbfa;
+    border: 2px solid #d5e5df;
+    border-radius: 10px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.form-grid input[type="text"]::placeholder,
+.form-grid input[type="email"]::placeholder,
+.form-grid input[type="password"]::placeholder {
+    color: #a0aca8;
+    font-style: italic;
+}
+
+.form-grid input[type="text"]:hover,
+.form-grid input[type="email"]:hover,
+.form-grid input[type="password"]:hover {
+    border-color: #007a5e;
+    background-color: #ffffff;
+}
+
+.form-grid input[type="text"]:focus,
+.form-grid input[type="email"]:focus,
+.form-grid input[type="password"]:focus {
+    outline: none;
+    border-color: #007a5e;
+    background-color: #ffffff;
+    box-shadow:
+        0 0 0 4px rgba(0, 122, 94, 0.18),
+        inset 0 2px 4px rgba(0, 0, 0, 0.02);
+    transform: translateY(-1px);
+}
+
+/* Champ caché (_token) */
+.form-grid input[type="hidden"] {
+    display: none;
+}
+
+/* --- Texte centré (déjà un compte ?) --- */
+.centre {
+    text-align: center;
+    margin: 25px 0 10px 0;
+    padding-top: 20px;
+    border-top: 1px dashed #d5e5df;
+}
+
+.centre p {
+    font-size: 0.9rem;
+    color: #5a6b66;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.centre a {
+    color: #007a5e;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.centre a::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #007a5e;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.centre a:hover {
+    color: #1a3c34;
+}
+
+.centre a:hover::after {
+    transform: scaleX(1);
+    background-color: #1a3c34;
+}
+
+/* --- Bouton "CRÉER COMPTE" --- */
+.submit-button {
+    display: block;
+    width: 100%;
+    padding: 18px 32px;
+    margin-top: 15px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #ffffff;
+
+    background: linear-gradient(135deg, #007a5e 0%, #005f48 50%, #1a3c34 100%);
+    background-size: 200% 200%;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 24px rgba(0, 122, 94, 0.35),
+        0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Effet de brillance */
+.submit-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.7s ease;
+}
+
+.submit-button:hover::before {
+    left: 100%;
+}
+
+.submit-button:hover {
+    background-position: 100% 0;
+    transform: translateY(-3px);
+    box-shadow:
+        0 16px 36px rgba(0, 122, 94, 0.45),
+        0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.submit-button:active {
+    transform: translateY(-1px);
+}
+
+.submit-button:focus {
+    outline: none;
+    box-shadow:
+        0 0 0 5px rgba(0, 122, 94, 0.25),
+        0 12px 30px rgba(0, 122, 94, 0.4);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    #maincol {
+        margin: 40px auto;
+        width: 92%;
+    }
+
+    #maincol h2 {
+        font-size: 1.8rem;
+    }
+
+    .registration-form-container {
+        padding: 35px 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    #maincol h2 {
+        font-size: 1.5rem;
+        padding-bottom: 15px;
+    }
+
+    .registration-form-container {
+        padding: 28px 20px;
+        border-radius: 12px;
+    }
+
+    .form-grid input[type="text"],
+    .form-grid input[type="email"],
+    .form-grid input[type="password"] {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+    }
+
+    .submit-button {
+        padding: 16px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+
+/* ============================================
+   PAGE HOTELSALLV.PHP - Liste des hôtels
+   ============================================ */
+
+/* --- Conteneur global --- */
+#pagewidth {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(135deg, #f0f7f5 0%, #e6f0ec 100%);
+    padding-bottom: 60px;
+    position: relative;
+}
+
+#pagewidth::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle at 15% 25%, rgba(0, 122, 94, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(26, 60, 52, 0.06) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* --- NAVBAR (classe .nav) --- */
+.nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 22px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 0;
+}
+
+.nav-list li {
+    list-style: none;
+}
+
+.nav-list a {
+    text-decoration: none;
+    color: #333;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+    position: relative;
+    padding: 6px 0;
+}
+
+.nav-list a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #007a5e, #1a3c34);
+    transition: width 0.3s ease;
+}
+
+.nav-list a:hover {
+    color: #007a5e;
+}
+
+.nav-list a:hover::after {
+    width: 100%;
+}
+
+.nav-list strong {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    color: #007a5e;
+    padding: 5px 12px;
+    background-color: #f0f7f5;
+    border-radius: 20px;
+    border: 1px solid #d5e5df;
+}
+
+/* ============================================
+   COLONNE PRINCIPALE
+   ============================================ */
+#maincol {
+    width: 92%;
+    max-width: 1100px;
+    margin: 50px auto;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 0.7s ease-out;
+}
+
+#maincol h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #1a3c34;
+    text-align: center;
+    margin-bottom: 35px;
+    position: relative;
+    padding-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+#maincol h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 5px;
+    background: linear-gradient(90deg, #1a3c34, #007a5e, #1a3c34);
+    border-radius: 3px;
+}
+
+/* ============================================
+   TABLEAU
+   ============================================ */
+#maincol table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow:
+        0 20px 50px rgba(26, 60, 52, 0.12),
+        0 5px 15px rgba(0, 122, 94, 0.06);
+}
+
+/* --- En-tête du tableau --- */
+#maincol table th {
+    background: linear-gradient(135deg, #1a3c34 0%, #007a5e 100%);
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 18px 16px;
+    text-align: left;
+    position: relative;
+}
+
+#maincol table th:first-child {
+    border-top-left-radius: 16px;
+}
+
+#maincol table th:last-child {
+    border-top-right-radius: 16px;
+}
+
+/* --- Cellules --- */
+#maincol table td {
+    padding: 16px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.95rem;
+    color: #333;
+    border-bottom: 1px solid #e6f0ec;
+    vertical-align: middle;
+}
+
+/* Alternance de lignes (une ligne sur deux) */
+#maincol table tr:nth-child(even) td {
+    background-color: #f9fbfa;
+}
+
+/* Hover sur les lignes (hors lignes de photos) */
+#maincol table tr:hover td {
+    background-color: #f0f7f5;
+    transition: background-color 0.3s ease;
+}
+
+/* Ligne de photos : pas de hover */
+#maincol table tr td[colspan="4"] {
+    background-color: #ffffff !important;
+    padding: 18px 16px;
+    border-bottom: 2px solid #d5e5df;
+    text-align: center;
+}
+
+#maincol table tr:hover td[colspan="4"] {
+    background-color: #ffffff !important;
+}
+
+/* Dernière ligne : pas de bordure */
+#maincol table tr:last-child td {
+    border-bottom: none;
+}
+
+/* --- Nom de l'hôtel (classe .bleu) --- */
+#maincol table .bleu {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: #007a5e;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+#maincol table tr:hover .bleu {
+    color: #1a3c34;
+}
+
+/* ============================================
+   ÉQUIPEMENTS (logos dans le tableau)
+   ============================================ */
+#maincol table td img {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 3px 4px 3px 0;
+    padding: 4px;
+    background-color: #f0f7f5;
+    border: 1px solid #d5e5df;
+    border-radius: 6px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: help;
+}
+
+#maincol table td img:hover {
+    background-color: #ffffff;
+    border-color: #007a5e;
+    transform: translateY(-2px) scale(1.15);
+    box-shadow: 0 4px 10px rgba(0, 122, 94, 0.25);
+}
+
+/* ============================================
+   PHOTOS (ligne colspan)
+   ============================================ */
+#maincol table td[colspan="4"] img {
+    display: inline-block;
+    width: 180px;
+    height: 130px;
+    object-fit: cover;
+    margin: 6px 10px 6px 0;
+    border-radius: 10px;
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 14px rgba(26, 60, 52, 0.15);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: zoom-in;
+    background-color: transparent;
+    padding: 0;
+}
+
+#maincol table td[colspan="4"] img:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 12px 28px rgba(0, 122, 94, 0.3);
+    border-color: #007a5e;
+}
+
+/* ============================================
+   LIGHTBOX JS (créée par lightbox.js)
+   ============================================ */
+.lightbox-js {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 25, 20, 0.92);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    cursor: zoom-out;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.lightbox-js img {
+    max-width: 90vw;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    border: 4px solid #ffffff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    object-fit: contain;
+    animation: zoomIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: default;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+}
+
+.lightbox-js-close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    font-size: 3rem;
+    font-weight: 300;
+    line-height: 1;
+    color: #ffffff;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10000;
+}
+
+.lightbox-js-close:hover {
+    background-color: #007a5e;
+    border-color: #007a5e;
+    transform: rotate(90deg) scale(1.1);
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    #maincol {
+        width: 95%;
+        margin: 30px auto;
+    }
+
+    #maincol h2 {
+        font-size: 1.7rem;
+    }
+
+    #maincol table th,
+    #maincol table td {
+        padding: 12px 10px;
+        font-size: 0.85rem;
+    }
+
+    #maincol table td[colspan="4"] img {
+        width: 140px;
+        height: 100px;
+    }
+
+    .nav-list {
+        gap: 12px;
+        justify-content: center;
+    }
+
+    .nav-list a {
+        font-size: 0.8rem;
+    }
+
+    .lightbox-js { padding: 20px; }
+
+    .lightbox-js-close {
+        top: 15px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+        font-size: 2.4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #maincol h2 {
+        font-size: 1.4rem;
+        padding-bottom: 15px;
+    }
+
+    #maincol table th,
+    #maincol table td {
+        padding: 10px 8px;
+        font-size: 0.78rem;
+    }
+
+    #maincol table td[colspan="4"] img {
+        width: 100%;
+        max-width: 280px;
+        height: 180px;
+        margin: 6px auto;
+        display: block;
+    }
+}
+
+/* ============================================
+   PAGE RESERVATIONV.PHP - Réservation
+   ============================================ */
+
+/* --- Conteneur global --- */
+#pagewidth {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(135deg, #f0f7f5 0%, #e6f0ec 100%);
+    padding-bottom: 60px;
+    position: relative;
+}
+
+#pagewidth::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle at 15% 25%, rgba(0, 122, 94, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(26, 60, 52, 0.06) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* --- NAVBAR --- */
+.nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 22px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 0;
+}
+
+.nav-list li {
+    list-style: none;
+}
+
+.nav-list a {
+    text-decoration: none;
+    color: #333;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+    position: relative;
+    padding: 6px 0;
+}
+
+.nav-list a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #007a5e, #1a3c34);
+    transition: width 0.3s ease;
+}
+
+.nav-list a:hover {
+    color: #007a5e;
+}
+
+.nav-list a:hover::after {
+    width: 100%;
+}
+
+.nav-list strong {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    color: #007a5e;
+    padding: 5px 12px;
+    background-color: #f0f7f5;
+    border-radius: 20px;
+    border: 1px solid #d5e5df;
+}
+
+/* ============================================
+   COLONNE PRINCIPALE
+   ============================================ */
+#maincol {
+    width: 92%;
+    max-width: 720px;
+    margin: 50px auto;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 0.7s ease-out;
+}
+
+#maincol h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a3c34;
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 18px;
+    letter-spacing: -0.5px;
+}
+
+#maincol h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 5px;
+    background: linear-gradient(90deg, #1a3c34, #007a5e, #1a3c34);
+    border-radius: 3px;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ============================================
+   FORMULAIRES (les deux)
+   ============================================ */
+#maincol form {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 40px 38px;
+    box-shadow:
+        0 20px 50px rgba(26, 60, 52, 0.12),
+        0 5px 15px rgba(0, 122, 94, 0.06);
+    border: 1px solid #e6f0ec;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 35px;
+}
+
+/* Liseré vert en haut */
+#maincol form::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #1a3c34, #007a5e, #1a3c34);
+}
+
+/* Cercle décoratif */
+#maincol form::after {
+    content: "";
+    position: absolute;
+    bottom: -70px;
+    right: -70px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 122, 94, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Neutralisation des <br><br> */
+#maincol form br {
+    display: none;
+}
+
+/* ============================================
+   LABELS
+   ============================================ */
+#maincol form label {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #1a3c34;
+    margin-bottom: 8px;
+    margin-top: 18px;
+    letter-spacing: 0.3px;
+    position: relative;
+    padding-left: 16px;
+}
+
+#maincol form label::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background: linear-gradient(135deg, #007a5e, #1a3c34);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(0, 122, 94, 0.15);
+}
+
+/* ============================================
+   CHAMPS (select + input date)
+   ============================================ */
+#maincol form select,
+#maincol form input[type="date"] {
+    display: block;
+    width: 100%;
+    padding: 14px 18px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a3c34;
+    background-color: #f9fbfa;
+    border: 2px solid #d5e5df;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+/* Flèche personnalisée pour le select */
+#maincol form select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding-right: 50px;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23007a5e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 18px center;
+    background-size: 20px;
+}
+
+#maincol form select:hover,
+#maincol form input[type="date"]:hover {
+    border-color: #007a5e;
+    background-color: #ffffff;
+}
+
+#maincol form select:focus,
+#maincol form input[type="date"]:focus {
+    outline: none;
+    border-color: #007a5e;
+    background-color: #ffffff;
+    box-shadow:
+        0 0 0 4px rgba(0, 122, 94, 0.18),
+        inset 0 2px 4px rgba(0, 0, 0, 0.02);
+    transform: translateY(-1px);
+}
+
+/* Champ caché (_token, hotel_id, etc.) */
+#maincol form input[type="hidden"] {
+    display: none;
+}
+
+/* ============================================
+   BOUTONS SUBMIT (les deux formulaires)
+   ============================================ */
+#maincol form input[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 18px 32px;
+    margin-top: 25px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #ffffff;
+
+    background: linear-gradient(135deg, #007a5e 0%, #005f48 50%, #1a3c34 100%);
+    background-size: 200% 200%;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 24px rgba(0, 122, 94, 0.35),
+        0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Effet brillance */
+#maincol form input[type="submit"]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.7s ease;
+}
+
+#maincol form input[type="submit"]:hover::before {
+    left: 100%;
+}
+
+#maincol form input[type="submit"]:hover {
+    background-position: 100% 0;
+    transform: translateY(-3px);
+    box-shadow:
+        0 16px 36px rgba(0, 122, 94, 0.45),
+        0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+#maincol form input[type="submit"]:active {
+    transform: translateY(-1px);
+}
+
+#maincol form input[type="submit"]:focus {
+    outline: none;
+    box-shadow:
+        0 0 0 5px rgba(0, 122, 94, 0.25),
+        0 12px 30px rgba(0, 122, 94, 0.4);
+}
+
+/* ============================================
+   CHAMBRES DISPONIBLES - TITRE + PÉRIODE
+   ============================================ */
+#maincol h2 + p,
+#maincol form + h2 {
+    text-align: center;
+    color: #5a6b66;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+/* ============================================
+   CHECKBOXES (une case par chambre)
+   ============================================ */
+#maincol form p {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    color: #1a3c34;
+    font-size: 0.95rem;
+    margin: 20px 0 15px 0;
+    text-align: left;
+}
+
+/* Container des checkboxes : on cible les labels directement dans le form */
+#maincol form label:has(input[type="checkbox"]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    margin: 6px 8px 6px 0 !important;
+    background-color: #f0f7f5;
+    border: 2px solid #d5e5df;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #1a3c34;
+    min-width: 70px;
+    padding-left: 14px;
+    position: relative;
+}
+
+/* Retire la puce verte sur les labels de checkbox */
+#maincol form label:has(input[type="checkbox"])::before {
+    display: none;
+}
+
+#maincol form label:has(input[type="checkbox"]):hover {
+    background-color: #ffffff;
+    border-color: #007a5e;
+    box-shadow: 0 4px 12px rgba(0, 122, 94, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Quand la checkbox est cochée → label en vert */
+#maincol form label:has(input[type="checkbox"]:checked) {
+    background: linear-gradient(135deg, #007a5e, #1a3c34);
+    border-color: #007a5e;
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(0, 122, 94, 0.35);
+}
+
+/* La checkbox elle-même */
+#maincol form input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #007a5e;
+    cursor: pointer;
+    margin: 0;
+}
+
+/* ============================================
+   MESSAGE D'ERREUR
+   ============================================ */
+#maincol .error {
+    display: block;
+    background-color: #fdecea;
+    color: #b71c1c;
+    padding: 16px 20px;
+    border-left: 5px solid #b71c1c;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 0 4px 12px rgba(183, 28, 28, 0.1);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    #maincol {
+        width: 95%;
+        margin: 30px auto;
+    }
+
+    #maincol h2 {
+        font-size: 1.6rem;
+    }
+
+    #maincol form {
+        padding: 30px 22px;
+    }
+
+    #maincol form label:has(input[type="checkbox"]) {
+        padding: 10px 14px;
+        font-size: 0.9rem;
+        margin-right: 6px !important;
+    }
+
+    .nav-list {
+        gap: 12px;
+        justify-content: center;
+    }
+
+    .nav-list a {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #maincol h2 {
+        font-size: 1.4rem;
+        padding-bottom: 15px;
+    }
+
+    #maincol form {
+        padding: 25px 18px;
+        border-radius: 12px;
+    }
+
+    #maincol form input[type="submit"] {
+        padding: 16px 20px;
+        font-size: 0.85rem;
+    }
+
+    #maincol form label:has(input[type="checkbox"]) {
+        display: flex;
+        width: 100%;
+        justify-content: flex-start;
+        margin: 6px 0 !important;
+    }
+}
+
+/* ============================================
+   PAGE LESRESERVATIONSV.PHP - Mes réservations
+   Version aérée et spacieuse
+   ============================================ */
+
+/* --- Conteneur global --- */
+#pagewidth {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(135deg, #f0f7f5 0%, #e6f0ec 100%);
+    padding-bottom: 100px;
+    position: relative;
+}
+
+#pagewidth::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle at 15% 25%, rgba(0, 122, 94, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(26, 60, 52, 0.06) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* --- NAVBAR --- */
+.nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 22px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 0;
+}
+
+.nav-list li {
+    list-style: none;
+}
+
+.nav-list a {
+    text-decoration: none;
+    color: #333;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+    position: relative;
+    padding: 6px 0;
+}
+
+.nav-list a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #007a5e, #1a3c34);
+    transition: width 0.3s ease;
+}
+
+.nav-list a:hover {
+    color: #007a5e;
+}
+
+.nav-list a:hover::after {
+    width: 100%;
+}
+
+.nav-list strong {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    color: #007a5e;
+    padding: 5px 12px;
+    background-color: #f0f7f5;
+    border-radius: 20px;
+    border: 1px solid #d5e5df;
+}
+
+/* ============================================
+   COLONNE PRINCIPALE
+   ============================================ */
+#maincol {
+    width: 92%;
+    max-width: 900px;
+    margin: 70px auto 80px auto;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 0.7s ease-out;
+}
+
+#maincol h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #1a3c34;
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+    padding-bottom: 24px;
+    letter-spacing: -0.5px;
+}
+
+#maincol h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 5px;
+    background: linear-gradient(90deg, #1a3c34, #007a5e, #1a3c34);
+    border-radius: 3px;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ============================================
+   MESSAGE "AUCUNE RÉSERVATION"
+   ============================================ */
+.no-reservation {
+    background-color: #ffffff;
+    color: #1a3c34;
+    border-left: 6px solid #007a5e;
+    border-radius: 14px;
+    padding: 50px 40px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    text-align: center;
+    margin: 40px auto;
+    max-width: 700px;
+    box-shadow: 0 15px 40px rgba(26, 60, 52, 0.1);
+    animation: fadeInUp 0.5s ease-out;
+    line-height: 1.6;
+}
+
+.no-reservation::before {
+    content: "ℹ️";
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   CARTES DE RÉSERVATION
+   ============================================ */
+.reservation-card {
+    background-color: #ffffff;
+    border-radius: 18px;
+    padding: 45px 50px;
+    margin-bottom: 40px;
+    box-shadow:
+        0 20px 50px rgba(26, 60, 52, 0.1),
+        0 8px 20px rgba(0, 122, 94, 0.06);
+    border: 1px solid #e6f0ec;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeInUp 0.6s ease-out both;
+}
+
+/* Animation décalée pour chaque carte */
+.reservation-card:nth-child(1) { animation-delay: 0.1s; }
+.reservation-card:nth-child(2) { animation-delay: 0.2s; }
+.reservation-card:nth-child(3) { animation-delay: 0.3s; }
+.reservation-card:nth-child(4) { animation-delay: 0.4s; }
+
+.reservation-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #1a3c34, #007a5e, #1a3c34);
+}
+
+.reservation-card::after {
+    content: "";
+    position: absolute;
+    bottom: -70px;
+    right: -70px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 122, 94, 0.07) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.reservation-card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        0 30px 70px rgba(26, 60, 52, 0.15),
+        0 12px 30px rgba(0, 122, 94, 0.1);
+}
+
+/* --- Lignes d'info dans la carte --- */
+.reservation-card p {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1rem;
+    color: #333;
+    line-height: 1.9;
+    margin-bottom: 22px;
+    padding-bottom: 22px;
+    border-bottom: 1px dashed #e6f0ec;
+    position: relative;
+    z-index: 2;
+}
+
+.reservation-card p:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.reservation-card p strong {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: #007a5e;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+/* --- Liste des chambres --- */
+.reservation-card .chambres-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.reservation-card .chambre-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    background-color: #f0f7f5;
+    color: #1a3c34;
+    border: 2px solid #d5e5df;
+    border-radius: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.reservation-card .chambre-badge:hover {
+    background-color: #007a5e;
+    color: #ffffff;
+    border-color: #007a5e;
+}
+
+/* ============================================
+   FALLBACK — Affichage brut (si ton PHP reste tel quel)
+   ============================================ */
+#maincol {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1rem;
+    color: #333;
+    line-height: 2.2;
+}
+
+#maincol > p,
+#maincol > br + text {
+    margin-bottom: 15px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    #maincol {
+        width: 95%;
+        margin: 50px auto 60px auto;
+    }
+
+    #maincol h2 {
+        font-size: 1.8rem;
+        margin-bottom: 40px;
+    }
+
+    .reservation-card {
+        padding: 35px 28px;
+        margin-bottom: 30px;
+        border-radius: 14px;
+    }
+
+    .reservation-card p {
+        font-size: 0.95rem;
+        margin-bottom: 18px;
+        padding-bottom: 18px;
+    }
+
+    .no-reservation {
+        padding: 40px 25px;
+        font-size: 1rem;
+    }
+
+    .nav-list {
+        gap: 12px;
+        justify-content: center;
+    }
+
+    .nav-list a {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #maincol {
+        margin: 35px auto 50px auto;
+    }
+
+    #maincol h2 {
+        font-size: 1.5rem;
+        padding-bottom: 18px;
+        margin-bottom: 30px;
+    }
+
+    #maincol h2::after {
+        width: 70px;
+        height: 4px;
+    }
+
+    .reservation-card {
+        padding: 28px 20px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+    }
+
+    .reservation-card p {
+        font-size: 0.9rem;
+        margin-bottom: 16px;
+        padding-bottom: 16px;
+    }
+
+    .reservation-card p strong {
+        font-size: 0.72rem;
+    }
+
+    .no-reservation {
+        padding: 30px 20px;
+        font-size: 0.92rem;
+    }
+
+    .no-reservation::before {
+        font-size: 2rem;
+        margin-bottom: 15px;
+    }
+}
